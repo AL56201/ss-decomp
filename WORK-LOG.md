@@ -26,6 +26,7 @@ Helper scripts live outside the repo in `D:\ss-decomp-tools`:
 | `REL/d/t/d_t_shutter_fence_forbiddance` | Matching | (with above) | Its execute walks the door list calling vt 0x8C. |
 | `REL/d/t/d_t_minigame_insect_capture` (bug-catching minigame counter) | Matching | 28.04 -> 28.04 | `getBugIndex` lives in the DOL (`toBeSorted/misc_actor`); renamed its symbol. |
 | `REL/d/t/d_t_musasabi` (spawns flying squirrels near a skydiving / Loftwing player) | Matching | 28.04 -> 28.05 | Gave `dAcOmusasabi_c` a partial layout (field 0x9AC) and named its cross-REL static `sCount`. |
+| `REL/d/t/d_t_megami_diving` (Goddess Statue dive: success flag vs. void-out) | Matching | 28.05 -> 28.06 | Uses the vt 0x1B8 player call again with (1, 0, false). |
 
 ## Compiler patterns worth remembering
 
@@ -56,5 +57,7 @@ Helper scripts live outside the repo in `D:\ss-decomp-tools`:
 - `mVec3_c p = mPosition; p.y += K;` vs. `mVec3_c p(x, y + K, z)` changes load/store order.
 - Stack slot order follows declaration order; unnamed temporaries get the lowest slots.
 - Reading a param into a local *before* an unrelated constant store flips the register choice.
+- Two bool locals swapped between r30/r31 regardless of declaration order; what decided it was the
+  order of the `= false` assignments (`bool a; bool b; b = false; a = false;`).
 - REL placeholder names like `TgFoo__init` / `TgFoo__update` / `TgFoo__vtable` must be renamed in
   `config/SOUE01/rels/<rel>/symbols.txt` to `create__..`, `actorExecute__..`, `__vt__..`.
