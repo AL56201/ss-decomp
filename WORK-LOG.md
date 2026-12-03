@@ -21,6 +21,7 @@ Helper scripts live outside the repo in `D:\ss-decomp-tools`:
 | Unit | Status | All % before -> after | Notes |
 | --- | --- | --- | --- |
 | `REL/d/t/d_t_player_restart` (PL_RESTART tag: sets Link's void-out respawn point) | Matching | 28.02 -> 28.03 | Needed real signatures for `dAcPy_c::setVoidoutRespawnPos`, `FileManager::setInfo_FileB`, and vt 0x1B8 of `daPlayerActBase_c` (symbols.txt renamed). |
+| `REL/d/t/d_t_at0` (ATT_TAG: camera "attention" tag, overrides the game camera after the stick is held still in its area) | Matching | 28.03 -> 28.03 | Named `dCameraGame_c::fn_800822C0(f32 yawDeg)` (sets a forced yaw). |
 
 ## Compiler patterns worth remembering
 
@@ -30,5 +31,11 @@ Helper scripts live outside the repo in `D:\ss-decomp-tools`:
 - Flag word checks: plain `mFlags & X` got CSE'd into one load; small inline member helpers
   (`checkFlag/onFlag/offFlag`) reproduce the original's reload-per-check.
 - `u8` member passed as `s16` param emits an `extsh`; if the target has none, the param is likely `s32`/`int`.
+- `x != 0xFF ? x : -1` into an `s16`: the original used `s32 v = -1; if (get() != 0xFF) v = get(); field = v;`
+  (the ternary allocates the registers the other way round).
+- Clamping `v == 0x7FFF || v < 1 ? 1 : v` matched only with `v` in a named local first.
+- `checkBoolFlag(room, s16Field)` loading via `lha`+`clrlwi` (not `lhz`) needs `(s32)s16Field`;
+  `overrideCam(..., (u16)player->mRoomID, ...)` gives the `lbz r0`/`extsb r6, r0` pair.
+- Param getters as small inline methods returning `int` (not `u32`) give `cmpwi` instead of `cmplwi`.
 - REL placeholder names like `TgFoo__init` / `TgFoo__update` / `TgFoo__vtable` must be renamed in
   `config/SOUE01/rels/<rel>/symbols.txt` to `create__..`, `actorExecute__..`, `__vt__..`.

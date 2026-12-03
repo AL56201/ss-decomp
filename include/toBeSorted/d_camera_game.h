@@ -227,6 +227,7 @@ public:
     }
 
     void overrideCam(s32 camId, s32 priority, s16 roomId, bool unk);
+    void fn_800822C0(f32 yawDeg);
 
 private:
     CamId getCamId();
