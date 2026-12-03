@@ -1625,7 +1625,7 @@ config.libs = [
         "cflags": cflags_runtime,
         "progress_category": "runtime",
         "objects": [
-            Object(NonMatching, "PowerPC_EABI_Support/Runtime/Src/__mem.c"),
+            Object(Matching, "PowerPC_EABI_Support/Runtime/Src/__mem.c"),
             Object(NonMatching, "PowerPC_EABI_Support/Runtime/Src/__va_arg.c"),
             Object(
                 Matching, "PowerPC_EABI_Support/Runtime/Src/global_destructor_chain.c"
