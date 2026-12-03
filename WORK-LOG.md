@@ -25,6 +25,7 @@ Helper scripts live outside the repo in `D:\ss-decomp-tools`:
 | `d/a/d_a_door_base` (DOL; `dAcObjDoor_c`, base class of every door/shutter, keeps a list of all doors) | Matching | 28.03 -> 28.04 | Had no source. The door node at 0x330 is a plain `fLiNdBa_c` (a `dAcRef_c` would unlink in the dtor). |
 | `REL/d/t/d_t_shutter_fence_forbiddance` | Matching | (with above) | Its execute walks the door list calling vt 0x8C. |
 | `REL/d/t/d_t_minigame_insect_capture` (bug-catching minigame counter) | Matching | 28.04 -> 28.04 | `getBugIndex` lives in the DOL (`toBeSorted/misc_actor`); renamed its symbol. |
+| `REL/d/t/d_t_musasabi` (spawns flying squirrels near a skydiving / Loftwing player) | Matching | 28.04 -> 28.05 | Gave `dAcOmusasabi_c` a partial layout (field 0x9AC) and named its cross-REL static `sCount`. |
 
 ## Compiler patterns worth remembering
 
@@ -47,5 +48,13 @@ Helper scripts live outside the repo in `D:\ss-decomp-tools`:
 - `(cond) ? 1 : 2` as `subf/subf/nor/srawi/addi 2` is `if (this == x) return SUCCEEDED; return FAILED;`.
 - A range check kept as two signed compares plus a materialised bool (not one `cmplwi`) came from an
   inline `return 0 <= idx && idx <= N - 1;`.
+- An unreferenced-looking `.rodata` block in front of the literal pool (code uses only literals) is a
+  const struct of tuning values whose fields the code never reads; force it out with
+  `extern const T x; const T x = {...};` (a plain `static const` is dropped).
+- `mVec3_c scale = mScale; scale.x = mScale.x * 1.0f; ...` reproduces a "copied twice" vector
+  (the `* 1.0f` folds away).
+- `mVec3_c p = mPosition; p.y += K;` vs. `mVec3_c p(x, y + K, z)` changes load/store order.
+- Stack slot order follows declaration order; unnamed temporaries get the lowest slots.
+- Reading a param into a local *before* an unrelated constant store flips the register choice.
 - REL placeholder names like `TgFoo__init` / `TgFoo__update` / `TgFoo__vtable` must be renamed in
   `config/SOUE01/rels/<rel>/symbols.txt` to `create__..`, `actorExecute__..`, `__vt__..`.

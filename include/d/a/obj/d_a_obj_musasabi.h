@@ -18,8 +18,20 @@ public:
     STATE_FUNC_DECLARE(dAcOmusasabi_c, Disappear);
     STATE_FUNC_DECLARE(dAcOmusasabi_c, FormNotPlayer);
 
+    void setField_0x9AC(f32 v) {
+        field_0x9AC = v;
+    }
+
+    /** Number of musasabi currently alive; the musasabi tag only spawns one when this is 0. */
+    static u8 sCount;
+
 private:
-    /* 0x??? */ STATE_MGR_DECLARE(dAcOmusasabi_c);
+    /* 0x330 */ u8 _0x330[0x92C - 0x330];
+    /* 0x92C */ STATE_MGR_DECLARE(dAcOmusasabi_c);
+    /* 0x968 */ u8 _0x968[0x9A8 - 0x968];
+    /* 0x9A8 */ f32 field_0x9A8;
+    /* 0x9AC */ f32 field_0x9AC;
+    /* 0x9B0 */ u8 _0x9B0[0xA6C - 0x9B0];
 };
 
 #endif
