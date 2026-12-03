@@ -61,3 +61,19 @@ Helper scripts live outside the repo in `D:\ss-decomp-tools`:
   order of the `= false` assignments (`bool a; bool b; b = false; a = false;`).
 - REL placeholder names like `TgFoo__init` / `TgFoo__update` / `TgFoo__vtable` must be renamed in
   `config/SOUE01/rels/<rel>/symbols.txt` to `create__..`, `actorExecute__..`, `__vt__..`.
+
+## Where I stopped (2026-12-03)
+
+All matched work is committed; the build is clean and SHA-verified. Progress: **All 28.02% -> 28.06%**
+(1753 -> 1760 files), 7 units / 8 files.
+
+Next up:
+- `REL/d/t/d_t_auto_message` (read, not started): needs `dFlowMgr_c` member at 0x100, and names for
+  `fn_800C3D00` (triggers a flow entry point: label `id / 100`, `id % 100` style split with 10000/1000
+  constants), `fn_800C3D80` / `fn_800C3D90` (read/set `dLytMsgWindow_c` bytes 0x80D/0x80F). The range
+  check `isLinkWithinRangeForMessageMaybe` is float-heavy (`mVec3_c::Ey * mScale.y * 0.5f` offset, XZ
+  distance via `EGG::Math<f>::sqrt`, then `labs(angle diff) <= 0x4000`).
+- Other small tags: `d_t_dungeon_start`, `d_t_D3_scene_change`, `d_t_clef_game`, `d_a_message`,
+  `d_a_obj_siren_barrier`, `d_a_obj_col`, `d_a_obj_rock_sky`; `d_t_shutter_fence_permission` (state machine).
+- VR-relevant: `toBeSorted/d_camera_math` has 2 functions left (`camEaseIn` regswap,
+  `camGetPointOnLine` stack swap).
