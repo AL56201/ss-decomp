@@ -27,6 +27,7 @@ Helper scripts live outside the repo in `D:\ss-decomp-tools`:
 | `REL/d/t/d_t_minigame_insect_capture` (bug-catching minigame counter) | Matching | 28.04 -> 28.04 | `getBugIndex` lives in the DOL (`toBeSorted/misc_actor`); renamed its symbol. |
 | `REL/d/t/d_t_musasabi` (spawns flying squirrels near a skydiving / Loftwing player) | Matching | 28.04 -> 28.05 | Gave `dAcOmusasabi_c` a partial layout (field 0x9AC) and named its cross-REL static `sCount`. |
 | `REL/d/t/d_t_megami_diving` (Goddess Statue dive: success flag vs. void-out) | Matching | 28.05 -> 28.06 | Uses the vt 0x1B8 player call again with (1, 0, false). |
+| `toBeSorted/d_camera_math` (camera easing curves, point-on-line, local/world offsets) | Matching | 28.06 -> 28.06 | Upstream had `camEaseIn` (regswap) and `camGetPointOnLine` (stack swap) open; `camEaseInOut` differed only in labels. |
 
 ## Compiler patterns worth remembering
 
@@ -59,6 +60,12 @@ Helper scripts live outside the repo in `D:\ss-decomp-tools`:
 - Reading a param into a local *before* an unrelated constant store flips the register choice.
 - Two bool locals swapped between r30/r31 regardless of declaration order; what decided it was the
   order of the `= false` assignments (`bool a; bool b; b = false; a = false;`).
+- Two unnamed vector temporaries landing in swapped stack slots: name the *second* one
+  (`dPolar p(a - b); mVec3_c d = c - b; p.R = d.mag();`), keeping the first as an unnamed temp.
+- FP regswaps in a long `f64` expression: split it into named locals in evaluation order and
+  parenthesise to the target's add tree (`sq + (u * u + param * (2.0 * u * t))`); declaring the
+  numerator local before the denominator local also flipped which got `f2`/`f3`.
+- Never write sources with PowerShell `Set-Content`/`Out-File`: the UTF-8 BOM breaks MWCC.
 - REL placeholder names like `TgFoo__init` / `TgFoo__update` / `TgFoo__vtable` must be renamed in
   `config/SOUE01/rels/<rel>/symbols.txt` to `create__..`, `actorExecute__..`, `__vt__..`.
 

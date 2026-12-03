@@ -37,15 +37,15 @@ f32 camEaseIn(f32 arg, f32 param) {
         f6 = 0.0;
     }
 
-    f64 f2 = 2.0 * tmp;
     f64 f2_ = (-f1 - f6);
+    f64 f2 = 2.0 * tmp;
     if (f2 > 1e-7 || f2 < -1e-7) {
-        f2 = f2_ / f2;
-        f6 = 1.0 - f2;
-        f6 = f2 * f2 + f6 * f6 + param * 2.0 * f6 * f2;
-        // What
+        f64 t = f2_ / f2;
+        f64 u = 1.0 - t;
+        f64 sq = t * t;
+        f6 = sq + (u * u + param * (2.0 * u * t));
         if (f6 > 1.0000000116860974e-7) {
-            f6 = (f2 * f2) / f6;
+            f6 = sq / f6;
         } else {
             f6 = 0.0;
         }
@@ -77,9 +77,9 @@ f32 camEaseInOut(f32 arg, f32 param) {
 }
 
 mVec3_c camGetPointOnLine(const mVec3_c &target, const mVec3_c &origin, const mVec3_c &point) {
-    // NONMATCHING - stack swap between the two temporary vectors
     dPolar p(target - origin);
-    p.R = (point - origin).mag();
+    mVec3_c b = point - origin;
+    p.R = b.mag();
     return origin + p.toCartesian();
 }
 
