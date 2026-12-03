@@ -27,6 +27,15 @@ Helper scripts live outside the repo in `D:\ss-decomp-tools`:
 | `REL/d/t/d_t_minigame_insect_capture` (bug-catching minigame counter) | Matching | 28.04 -> 28.04 | `getBugIndex` lives in the DOL (`toBeSorted/misc_actor`); renamed its symbol. |
 | `REL/d/t/d_t_musasabi` (spawns flying squirrels near a skydiving / Loftwing player) | Matching | 28.04 -> 28.05 | Gave `dAcOmusasabi_c` a partial layout (field 0x9AC) and named its cross-REL static `sCount`. |
 | `REL/d/t/d_t_megami_diving` (Goddess Statue dive: success flag vs. void-out) | Matching | 28.05 -> 28.06 | Uses the vt 0x1B8 player call again with (1, 0, false). |
+| `toBeSorted/unk_sorajima_list` (DOL 0x80006CC0; `findSMA2/3` look up two Skyloft NPCs) | Matching | 28.06 -> 28.06 | Branch `low-addr` starts here. `dAcNpc_c::NPC_ACTOR_LIST` moved to public. |
+| `revolution/os/__ppc_eabi_init` (SDK: `__init_hardware`, `__flush_cache`, ctor/dtor runners, `exit`) | Matching | 28.06 -> 28.06 | First RVL SDK object with source. `__init_user` had to be an `asm` function (see patterns). |
+| `revolution/os/__start` (SDK entry point, register/data/bss init, debug-BBA check) | Matching | 28.06 -> 28.07 | `__start`, `__my_flush_cache`, `__init_registers` are hand-written asm; `__check_pad3`, `__init_data` (+ inline copy/zero helpers) are C. |
+| `PowerPC_EABI_Support/Runtime/Src/__mem` (`memcpy`, `memset`, `strlen`) | Matching | 28.07 -> 28.07 | `memcpy` on disc is the hand-optimised asm version (lfd/stfd 32-byte blocks), not the C loop the repo had; added weak `strlen`. |
+| `TRK_MINNOW_DOLPHIN/.../exception.s` | **Skipped** | - | Pure asm exception-vector table (8 KB, mostly `.4byte` data). Nothing to decompile; dumping disassembly into `src/` is not progress. |
+| `toBeSorted/d_jstudio` | **Skipped (multi-day)** | - | ~70 unnamed JStudio cutscene adaptor functions with no class layouts or source. |
+| `toBeSorted/file_manager` | **Skipped (multi-day)** | - | 30 KB / 189 functions, 8% done. |
+| `toBeSorted/save_related` (boot save check: `SaveMgr` checkForSave -> loadSave / checkForFreeSpace -> createFiles) | Matching | 28.07 -> 28.08 | Gave `SaveRelated` its state/step fields, ctor/dtor and a ptmf state table `sStateFuncs`. |
+| `toBeSorted/d_d2d` (`d2d::defaultSet/draw/drawBefore/create`, plus `d2d::ColorRect_c`, the flat colour quad Link keeps at 0x40B0) | Matching | 28.08 -> 28.09 | Added `.data` (vtable) and `.sdata2` split ranges from auto-split gaps; declared `m2d::defaultSet/draw/drawBefore`; `dGfx_c::isLetterboxEnabled()`. |
 
 ## Compiler patterns worth remembering
 
@@ -61,6 +70,17 @@ Helper scripts live outside the repo in `D:\ss-decomp-tools`:
   order of the `= false` assignments (`bool a; bool b; b = false; a = false;`).
 - REL placeholder names like `TgFoo__init` / `TgFoo__update` / `TgFoo__vtable` must be renamed in
   `config/SOUE01/rels/<rel>/symbols.txt` to `create__..`, `actorExecute__..`, `__vt__..`.
+
+- (SDK, Wii/1.0) A C function whose body is a single call either gets inlined (`-ipa file`) or, with
+  `#pragma dont_inline`, becomes a tail call `b f`; no pragma or compiler version reproduced the framed
+  `bl f` form, so `__init_user` is an `asm` function.
+- `.init` code: `__declspec(section ".init")` on every function; the 16-byte gaps between them come out
+  on their own. Hand-written runtime routines go in `asm` bodies with `nofralloc` (labels need no `.L_`).
+- `if (p != nullptr) delete p;` keeps the caller-side null check that `delete p;` alone drops.
+- A ptmf state table: `void (C::*fn)() = sTable[mState]; if (fn) (this->*fn)();` gives the
+  copy-to-stack + `__ptmf_test` + `__ptmf_scall` sequence.
+- A unit whose vtable/literals sit in an `auto_..` gap needs its `.data`/`.sdata2` range added in
+  `splits.txt`; the SHA check confirms the range.
 
 ## Where I stopped (2026-12-03)
 
