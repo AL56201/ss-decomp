@@ -13,13 +13,19 @@ public:
     dAcObjDoor_c();
     ~dAcObjDoor_c();
 
-    virtual bool canOpen() = 0;
-    virtual bool hasVisitedRoom();
-    virtual void vt_0x88();
-    virtual void vt_0x8C();
+    /* vt 0x80 */ virtual bool canOpen() = 0;
+    /* vt 0x84 */ virtual bool hasVisitedRoom();
+    /* vt 0x88 */ virtual void vt_0x88();
+    /* vt 0x8C */ virtual void vt_0x8C();
+
+    /** Iterates over all existing doors; pass nullptr to get the first one. */
+    static dAcObjDoor_c *getNextDoor(dAcObjDoor_c *prev);
+
+private:
+    static fLiNdBa_c *getNextDoorNode(dAcObjDoor_c *prev);
 
 protected:
-    dAcRef_c<dAcObjDoor_c> mDoorRef;
+    /* 0x330 */ fLiNdBa_c mDoorNode;
 
 private:
     static fLiMgBa_c sDoorList;
