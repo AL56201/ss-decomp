@@ -421,7 +421,7 @@ config.libs = [
             Object(Matching, "toBeSorted/save_file.cpp"),
             Object(NonMatching, "toBeSorted/file_manager.cpp"),
             Object(Matching, "toBeSorted/save_manager.cpp"),
-            Object(NonMatching, "toBeSorted/save_related.cpp"),
+            Object(Matching, "toBeSorted/save_related.cpp"),
             Object(NonMatching, "toBeSorted/d_d2d.cpp"),
             Object(NonMatching, "toBeSorted/d_d3d.cpp"),
             Object(
