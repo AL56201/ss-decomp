@@ -222,6 +222,10 @@ private:
     u32 field_0x94;
 };
 
+void defaultSet();
+void draw(u8 priority);
+void drawBefore(u8 priority);
+
 // Inofficial, not found in NSMBW
 void setLytAllocator();
 

@@ -32,6 +32,10 @@ public:
         mLetterboxEnabled = val;
     }
 
+    bool isLetterboxEnabled() const {
+        return mLetterboxEnabled;
+    }
+
     static dGfx_c *GetInstance() {
         return sInstance;
     }

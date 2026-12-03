@@ -70,7 +70,9 @@ toBeSorted/save_related.cpp:
 
 toBeSorted/d_d2d.cpp:
 	.text       start:0x80016200 end:0x800166F8 align:16
+	.data       start:0x80500828 end:0x80500838
 	.sbss       start:0x80575010 end:0x80575018
+	.sdata2     start:0x805769F0 end:0x80576A00
 
 toBeSorted/d_d3d.cpp:
 	.text       start:0x80016700 end:0x80019E74 align:16
