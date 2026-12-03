@@ -323,6 +323,7 @@ private:
 // official name
 class dAcNpc_c : public dAcObjBase_c {
 public:
+    static fLiMgBa_c NPC_ACTOR_LIST;
     dAcNpc_c();
     dAcNpc_c(dFlowMgrBase_c *flowMgr);
     virtual ~dAcNpc_c();
@@ -540,7 +541,6 @@ private:
     /* 0x684 */ u8 field_0x684;
     /* 0x685 */ u8 field_0x685[0x6E4 - 0x685];
 
-    static fLiMgBa_c NPC_ACTOR_LIST;
 };
 
 #endif

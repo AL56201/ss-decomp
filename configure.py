@@ -413,7 +413,7 @@ config.libs = [
         "progress_category": "game",
         "objects": [
             Object(Matching, "toBeSorted/d_lib.cpp"),
-            Object(NonMatching, "toBeSorted/unk_sorajima_list.cpp"),
+            Object(Matching, "toBeSorted/unk_sorajima_list.cpp"),
             Object(Matching, "toBeSorted/mpls.cpp"),
             Object(Matching, "toBeSorted/mdl_base.cpp"),
             Object(Matching, "toBeSorted/d_exception.cpp"),
