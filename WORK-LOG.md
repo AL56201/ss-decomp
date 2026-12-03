@@ -24,6 +24,7 @@ Helper scripts live outside the repo in `D:\ss-decomp-tools`:
 | `REL/d/t/d_t_at0` (ATT_TAG: camera "attention" tag, overrides the game camera after the stick is held still in its area) | Matching | 28.03 -> 28.03 | Named `dCameraGame_c::fn_800822C0(f32 yawDeg)` (sets a forced yaw). |
 | `d/a/d_a_door_base` (DOL; `dAcObjDoor_c`, base class of every door/shutter, keeps a list of all doors) | Matching | 28.03 -> 28.04 | Had no source. The door node at 0x330 is a plain `fLiNdBa_c` (a `dAcRef_c` would unlink in the dtor). |
 | `REL/d/t/d_t_shutter_fence_forbiddance` | Matching | (with above) | Its execute walks the door list calling vt 0x8C. |
+| `REL/d/t/d_t_minigame_insect_capture` (bug-catching minigame counter) | Matching | 28.04 -> 28.04 | `getBugIndex` lives in the DOL (`toBeSorted/misc_actor`); renamed its symbol. |
 
 ## Compiler patterns worth remembering
 
@@ -41,5 +42,10 @@ Helper scripts live outside the repo in `D:\ss-decomp-tools`:
 - Param getters as small inline methods returning `int` (not `u32`) give `cmpwi` instead of `cmplwi`.
 - A `.ctors` entry that only zeroes a global list is `__sinit_\<file>_cpp` for a global `fLiMgBa_c`
   (no dtor registration is emitted for it).
+- A run of `li rX, const` / `sth` pairs reusing one register (no hoisting) came from an unrolled
+  `for` loop with a separate incrementing `u16 id = 0x8D; ... = id++;`, not from 12 statements.
+- `(cond) ? 1 : 2` as `subf/subf/nor/srawi/addi 2` is `if (this == x) return SUCCEEDED; return FAILED;`.
+- A range check kept as two signed compares plus a materialised bool (not one `cmplwi`) came from an
+  inline `return 0 <= idx && idx <= N - 1;`.
 - REL placeholder names like `TgFoo__init` / `TgFoo__update` / `TgFoo__vtable` must be renamed in
   `config/SOUE01/rels/<rel>/symbols.txt` to `create__..`, `actorExecute__..`, `__vt__..`.

@@ -2929,7 +2929,7 @@ config.libs = [
     Rel(NonMatching, "d_t_megami_diving", "REL/d/t/d_t_megami_diving.cpp"),
     Rel(NonMatching, "d_t_miechan", "REL/d/t/d_t_miechan.cpp"),
     Rel(
-        NonMatching,
+        Matching,
         "d_t_minigame_insect_capture",
         "REL/d/t/d_t_minigame_insect_capture.cpp",
     ),
