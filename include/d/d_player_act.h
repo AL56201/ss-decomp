@@ -247,7 +247,7 @@ public:
     /* vt 0x1B4 */ virtual bool isByte0x434eEqual7() {
         return false;
     }
-    /* vt 0x1B8 */ virtual void canHandleGameOver() {}
+    /* vt 0x1B8 */ virtual void canHandleGameOver(u8, u8, bool) {}
     /* vt 0x1BC */ virtual dAcObjBase_c *getBeetleHeldActor() {
         return 0;
     }

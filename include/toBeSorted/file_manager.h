@@ -250,7 +250,7 @@ public:
     void copyCurrentToFileB();
     void copySelectedFileSkipData();
     void copySkipData(u8 fileNum);
-    void setInfo_FileB();
+    void setInfo_FileB(u8 entrance, s32 room);
     void clearFileA();
 
     void initBlankSaveFiles();

@@ -28,6 +28,8 @@ public:
     bool fn_80202D90(bool);
     void fn_80202E00(cBgS_PolyInfo *, f32, f32);
 
+    bool setVoidoutRespawnPos(const mVec3_c &pos, mAng rotY, s8 roomId, u8 priority, bool unk1, bool unk2);
+
     dAcItem_c *getWhippedItem();
 
     /* overrides omitted */

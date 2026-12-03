@@ -331,7 +331,7 @@ void FileManager::copySkipData(u8 fileNum) {
         data[fileNum] = *curr;
     }
 }
-void FileManager::setInfo_FileB() {}
+void FileManager::setInfo_FileB(u8 entrance, s32 room) {}
 void FileManager::clearFileA() {
     SkipData *data;
     SaveFile *file = getFileA();
