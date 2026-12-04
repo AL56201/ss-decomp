@@ -11,6 +11,9 @@ Helper scripts live outside the repo in `D:\ss-decomp-tools`:
   target using `dtk elf disasm` (compiler-local labels such as `"@1234"` vs `lbl_..._rodata_0` are
   expected to differ; objdiff ignores those).
 
+Progress vs. upstream: after `ninja` and `objdiff-cli report generate -o build/report.json`, run
+`python tools/compare_upstream.py` to rewrite `PROGRESS.md` (upstream numbers come from decomp.dev).
+
 ## Baseline
 
 `ninja` progress at the start: **All 28.02% matched** (3,510,216 / 12,527,828 code bytes,
